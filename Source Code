@@ -1,8 +1,8 @@
 
 #!/bin/bash
-# Builds DockMinimize.app into ~/Applications
+# Builds MinifyDock.app into ~/Applications
 set -e
-APP="$HOME/Applications/DockMinimize.app"
+APP="$HOME/Applications/MinifyDock.app"
 TMP="$(mktemp -d)"
 
 cat > "$TMP/main.swift" <<'SWIFT'
@@ -248,15 +248,15 @@ app.run()
 SWIFT
 
 mkdir -p "$APP/Contents/MacOS"
-swiftc -O "$TMP/main.swift" -o "$APP/Contents/MacOS/DockMinimize"
+swiftc -O "$TMP/main.swift" -o "$APP/Contents/MacOS/MinifyDock"
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>CFBundleIdentifier</key><string>local.dockminimize</string>
-  <key>CFBundleName</key><string>DockMinimize</string>
-  <key>CFBundleExecutable</key><string>DockMinimize</string>
+  <key>CFBundleName</key><string>MinifyDock</string>
+  <key>CFBundleExecutable</key><string>MinifyDock</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>LSUIElement</key><true/>
 </dict></plist>
@@ -268,9 +268,9 @@ echo "Built $APP"
 STAGE="$(mktemp -d)"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
-hdiutil create -volname DockMinimize -srcfolder "$STAGE" -ov -format UDZO "$HOME/Desktop/DockMinimize.dmg"
+hdiutil create -volname MinifyDock -srcfolder "$STAGE" -ov -format UDZO "$HOME/Desktop/MinifyDock.dmg"
 rm -rf "$STAGE"
-echo "Created DockMinimize.dmg on your Desktop"
-pkill -x DockMinimize || true
+echo "Created MinifyDock.dmg on your Desktop"
+pkill -x MinifyDock || true
 sleep 1
 open "$APP"
