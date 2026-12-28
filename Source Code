@@ -1,4 +1,3 @@
-
 #!/bin/bash
 # Builds MinifyDock.app into ~/Applications
 set -e
@@ -222,7 +221,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         add("Single click", #selector(useSingle), !doubleMode)
         add("Double click", #selector(useDouble), doubleMode)
         menu.addItem(.separator())
-        add("Quit", #selector(quit), false)
+        add("Quit MinifyDock", #selector(quit), false)
         statusItem.menu = menu
     }
 
@@ -254,7 +253,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleIdentifier</key><string>local.dockminimize</string>
+  <key>CFBundleIdentifier</key><string>local.minifydock</string>
   <key>CFBundleName</key><string>MinifyDock</string>
   <key>CFBundleExecutable</key><string>MinifyDock</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -271,6 +270,7 @@ ln -s /Applications "$STAGE/Applications"
 hdiutil create -volname MinifyDock -srcfolder "$STAGE" -ov -format UDZO "$HOME/Desktop/MinifyDock.dmg"
 rm -rf "$STAGE"
 echo "Created MinifyDock.dmg on your Desktop"
+pkill -x DockMinimize || true   # stop the copy running under the old name
 pkill -x MinifyDock || true
 sleep 1
 open "$APP"
