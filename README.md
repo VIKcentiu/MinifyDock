@@ -19,6 +19,7 @@ A small macOS menu bar app that minimizes an app’s windows when you click its 
 1. Download and open `MinifyDock.dmg` and drag **MinifyDock** into **Applications**.
 2. Open TapDrag and allow it under **Privacy & Security > System & App Protection Override**, click **Allow System & App Protection Override** in the bottom left corner and press **OK** to everything, then open it again. If it isn’t listed, click **+** and add it from `~/Applications`.
 3. If clicks have no effect, quit MinifyDock and open it again.
+4. Optional: add it under General > Login Items to start it at login.
 
 After rebuilding, remove MinifyDock from the Accessibility list and add it again.
 
