@@ -40,3 +40,7 @@ To start it at login, add it under **System Settings → General → Login Items
 
 - The app is not notarized. On another Mac, you may need to allow it under **Privacy & Security → Open Anyway**.
 - Apps or games with custom window or full-screen handling may not respond.
+
+## Uninstall
+
+Quit MinifyDock from the menu bar, remove it from **Login Items** and **System & App Protection Override**, and delete it from Applications.
