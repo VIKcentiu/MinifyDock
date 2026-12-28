@@ -12,7 +12,6 @@ A small macOS menu bar app that minimizes an app’s windows when you click its 
 
 ## Requirements
 
-- macOS (developed for a MacBook Pro M4)
 - Apple’s Command Line Tools: `xcode-select --install`
 - Accessibility permission
 
