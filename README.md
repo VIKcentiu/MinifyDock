@@ -26,7 +26,7 @@ A small macOS menu bar app that minimizes an app’s windows when you click its 
    ```
 
    This builds `~/Applications/MinifyDock.app` and creates `MinifyDock.dmg` on your Desktop.
-3. Open **System Settings → Privacy & Security → Accessibility** and enable **MinifyDock**. If it isn’t listed, click **+** and add it from `~/Applications`.
+3. Open TapDrag and allow it under **Privacy & Security > System & App Protection Override**, click **Allow System & App Protection Override** in the bottom left corner and press **OK** to everything, then open it again. If it isn’t listed, click **+** and add it from `~/Applications`.
 4. If clicks have no effect, quit MinifyDock and open it again.
 
 After rebuilding, remove MinifyDock from the Accessibility list and add it again.
