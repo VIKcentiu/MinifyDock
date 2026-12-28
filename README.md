@@ -8,7 +8,6 @@ A small macOS menu bar app that minimizes an app’s windows when you click its 
 - Click a minimized app’s Dock icon to restore it
 - Handles full-screen windows: exits full screen, minimizes, and returns to full screen on restore
 - Works with tap to click
-- Only one copy can run at a time
 
 ## Requirements
 
